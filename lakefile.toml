@@ -1,0 +1,26 @@
+name = "sg_weighted_bounds"
+version = "0.1.0"
+defaultTargets = ["SophieGermainWeightedBounds"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+[[require]]
+name = "ChenTheorem"
+git = "https://github.com/lixiang90/chen_theorem.git"
+rev = "11dcca8fc3ab340358503278c46d72aef072a6e7"
+subDir = "formal"
+
+[[lean_lib]]
+name = "SophieGermainBounds"
+
+[[lean_lib]]
+name = "SGDistributionProofs"
+srcDir = "direct-distribution"
+roots = ["DirectDistribution", "TripleEstimates", "TripleMass", "TripleCharacters",
+         "TripleProgressions", "TripleBVCore", "TripleBV"]
+
+[[lean_lib]]
+name = "SophieGermainWeightedBounds"

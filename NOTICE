@@ -1,0 +1,11 @@
+Sophie Germain weighted sieve bounds
+
+The finite Selberg optimization in SophieGermainBounds.lean adapts
+MathlibNt/SieveTheory/Selberg/TruncatedOptimalWeights.lean from
+subfish-zhou/goldbach-lean at commit 9d4c3a4010d42aedd9e7231bf94386019cfffccc.
+Copyright 2026 UyNewNas. The original attribution, Apache License 2.0 text,
+and description of the modifications appear in SophieGermainBounds.lean.
+
+Lake fetches Mathlib, ChenTheorem, and their dependencies from the upstream
+commits recorded in lake-manifest.json. Those projects carry their own
+copyright and license notices.
