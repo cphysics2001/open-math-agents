@@ -2,9 +2,8 @@ import OMAStatements.S_oeis_a286050
 
 open OMA.S_oeis_a286050
 
-namespace ThueMorseZeros
 
-private theorem tm_pair (j : ℕ) : tm (2*j) + tm (2*j+1) = 1 := by
+theorem tm_pair (j : ℕ) : tm (2*j) + tm (2*j+1) = 1 := by
   have h : Nat.digits 2 (2*j+1) = 1 :: Nat.digits 2 j := by
     simpa [Nat.add_comm] using Nat.digits_add 2 (by decide) 1 j (by decide) (Or.inl (by decide))
   by_cases hz : j = 0
@@ -16,13 +15,13 @@ private theorem tm_pair (j : ℕ) : tm (2*j) + tm (2*j+1) = 1 := by
       Bool.false_eq_true, ↓reduceIte, add_zero]
     omega
 
-private theorem first_copied (k j : ℕ) (h : pos (2*k) = 2*j) :
+theorem first_copied (k j : ℕ) (h : pos (2*k) = 2*j) :
     pos (2*k+1) = 2*j+1 := by
   have hp := tm_pair j
   rw [pos, h, if_neg]
   omega
 
-private theorem at_pair (k : ℕ) : ∃ j, pos (2*k) = 2*j := by
+theorem at_pair (k : ℕ) : ∃ j, pos (2*k) = 2*j := by
   induction k with
   | zero => exact ⟨0, rfl⟩
   | succ k ih =>
@@ -32,11 +31,11 @@ private theorem at_pair (k : ℕ) : ∃ j, pos (2*k) = 2*j := by
     · exact ⟨j+2, by omega⟩
     · exact ⟨j+1, by omega⟩
 
-private theorem w_pair (k : ℕ) : w (2*k) + w (2*k+1) = 1 := by
+theorem w_pair (k : ℕ) : w (2*k) + w (2*k+1) = 1 := by
   obtain ⟨j,hj⟩ := at_pair k
   simpa only [w, hj, first_copied k j hj] using tm_pair j
 
-private theorem count_pairs (k : ℕ) : Nat.count (fun i => w i = 0) (2*k) = k := by
+theorem count_pairs (k : ℕ) : Nat.count (fun i => w i = 0) (2*k) = k := by
   induction k with
   | zero => simp
   | succ k ih =>
@@ -44,7 +43,7 @@ private theorem count_pairs (k : ℕ) : Nat.count (fun i => w i = 0) (2*k) = k :
     have hp := w_pair k
     split_ifs <;> omega
 
-private theorem nth_zero (k : ℕ) :
+theorem nth_zero (k : ℕ) :
     Nat.nth (fun i => w i = 0) k = 2*k ∨ Nat.nth (fun i => w i = 0) k = 2*k+1 := by
   have hc := count_pairs k
   by_cases hz : w (2*k) = 0
@@ -62,6 +61,5 @@ theorem result (n : ℕ) (hn : 1 ≤ n) :
   unfold a
   rcases nth_zero (n-1) with h | h <;> omega
 
-end ThueMorseZeros
 
-theorem OMA.solution : type_of% @OMA.S_oeis_a286050.main := ThueMorseZeros.result
+theorem OMA.solution : type_of% @OMA.S_oeis_a286050.main := result
